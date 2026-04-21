@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patanjali MasterFlow | Premium Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="loading-bar" id="page-progress"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo animate-float-slow">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-lotus"></i>
+                </div>
+                <h1 class="flex">
+                    <span class="inline-block animate-float-letter [animation-delay:-0.0s]">P</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-0.2s]">a</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-0.4s]">t</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-0.6s]">a</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-0.8s]">n</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-1.0s]">j</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-1.2s]">a</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-1.4s]">l</span>
+                    <span class="inline-block animate-float-letter [animation-delay:-1.6s]">i</span>
+                </h1>
+            </div>
+            <nav>
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </button>
+                <button class="nav-item" data-tab="leads">
+                    <i class="fa-solid fa-user-group"></i> Students
+                </button>
+                <button class="nav-item" data-tab="settings">
+                    <i class="fa-solid fa-sliders"></i> Config
+                </button>
+            </nav>
+            <div class="bot-status">
+                <div class="status-indicator" id="status-dot"></div>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="tab-pane active">
+                <header class="animate-float-slow">
+                    <div class="header-left">
+                        <h2>Master Enrollment Flow</h2>
+                        <p class="subtitle">Managing your yoga school leads with AI intelligence.</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="refresh-btn" onclick="fetchLeads()">🔄 Refresh Stats</button>
+                    </div>
+                </header>
+
+                <div class="stats-grid section-reveal">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        <div class="stat-info">
+                            <h3>Active Pipeline</h3>
+                            <p id="total-leads">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-info">
+                            <h3>Successful Enrollments</h3>
+                            <p id="enrolled-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <h3>Est. Revenue</h3>
+                            <p id="est-revenue">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-stats-grid section-reveal">
+                    <div class="course-stat-card">
+                        <h4>200 HOUR TTC</h4>
+                        <div class="stat-split">
+                            <span>Paid: <b id="paid-200h">0</b></span>
+                            <span>Pending: <b id="unpaid-200h">0</b></span>
+                        </div>
+                    </div>
+                    <div class="course-stat-card">
+                        <h4>300 HOUR TTC</h4>
+                        <div class="stat-split">
+                            <span>Paid: <b id="paid-300h">0</b></span>
+                            <span>Pending: <b id="unpaid-300h">0</b></span>
+                        </div>
+                    </div>
+                    <div class="course-stat-card">
+                        <h4>RETREATS</h4>
+                        <div class="stat-split">
+                            <span>Paid: <b id="paid-retreat">0</b></span>
+                            <span>Pending: <b id="unpaid-retreat">0</b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="leads-section section-reveal">
+                    <div class="section-header">
+                        <h3>Quick Interaction History</h3>
+                    </div>
+                    <div class="table-container">
+                        <table id="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>STUDENT NAME</th>
+                                    <th>INTEREST</th>
+                                    <th>EXP LEVEL</th>
+                                    <th>TIMELINE</th>
+                                    <th>STATUS</th>
+                                    <th>INTERACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-body">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Leads View -->
+            <div id="leads-view" class="tab-pane">
+                <header>
+                    <h2>Lead Management</h2>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="lead-search" placeholder="Search leads by name or number...">
+                </div>
+                <div class="table-container premium-table">
+                    <table id="full-leads-table">
+                        <thead>
+                            <tr>
+                                <th>Name / ID</th>
+                                <th>Details</th>
+                                <th>Experience</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-leads-body">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="tab-pane">
+                <header>
+                    <h2>Bot Settings</h2>
+                </header>
+                <form id="settings-form" class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Business Identity</h3>
+                        <div class="form-group">
+                            <label>School Name</label>
+                            <input type="text" name="SCHOOL_NAME"
+                                placeholder="e.g. Patanjali International Yoga Foundation">
+                        </div>
+                        <div class="form-group">
+                            <label>Admin WhatsApp Number</label>
+                            <input type="text" name="ADMIN_PHONE_NUMBER" placeholder="+91...">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Payment Links</h3>
+                        <div class="form-group">
+                            <label>200H Deposit Link</label>
+                            <input type="text" name="DEPOSIT_LINK_200H" placeholder="https://rzp.io/l/...">
+                        </div>
+                        <div class="form-group">
+                            <label>300H Deposit Link</label>
+                            <input type="text" name="DEPOSIT_LINK_300H" placeholder="https://rzp.io/l/...">
+                        </div>
+                    </div>
+                    <div class="settings-footer">
+                        <button type="submit" class="save-btn">💾 Save Configuration</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="chat-user-name">Chat</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-msg">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "yogalead-masterflow",
+  "version": "1.0.0",
+  "description": "Yoga School WhatsApp Enrollment Automation",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@tailwindcss/cli": "^4.2.0",
+    "@tailwindcss/postcss": "^4.2.0",
+    "autoprefixer": "^10.4.24",
+    "axios": "^1.13.5",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11",
+    "postcss": "^8.5.6",
+    "razorpay": "^2.9.6",
+    "socket.io": "^4.8.3",
+    "sqlite3": "^5.1.7",
+    "tailwindcss": "^4.2.0"
+  }
+}
